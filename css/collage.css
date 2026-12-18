@@ -1,0 +1,109 @@
+/* ==========================================================
+   COLLAGE: fondo de frases, fotos y corazones (toda la página)
+   ========================================================== */
+.collage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Cada capa es más grande que la pantalla para poder moverse
+   en todas direcciones (cursor o dedo) sin dejar bordes vacíos */
+.capa {
+  position: absolute;
+  left: -10vw;
+  top: -15vh;
+  width: 120vw;
+  height: 130vh;
+  will-change: transform;
+}
+
+/* Elemento genérico del collage.
+   translate / rotate / scale son propiedades independientes,
+   así las animaciones no pisan la posición. */
+.item {
+  position: absolute;
+  translate: -50% -50%;
+  rotate: var(--rot, 0deg);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ---------- Frases ---------- */
+.frase {
+  font-size: var(--tam, 20px);
+  line-height: 1;
+  color: var(--hueso);
+  opacity: var(--op, 0.6);
+  text-shadow: 0 0 0.7em rgba(255, 61, 139, 0.35);
+}
+.f1 { font-family: "Caveat", cursive; }
+.f2 { font-family: "Dancing Script", cursive; }
+.f3 { font-family: "Shadows Into Light", cursive; }
+.f4 { font-family: "Kalam", cursive; }
+
+/* ---------- Fotos (recuadros pequeños con borde claro) ---------- */
+.foto {
+  width: var(--tam, 60px);
+  aspect-ratio: 1;
+  padding: 3px;
+  background: var(--hueso);
+  opacity: var(--op, 0.8);
+  box-shadow: 0 0 14px rgba(255, 61, 139, 0.28), 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+.foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Si la foto aún no existe, se muestra un marcador con corazón */
+.foto.sin-foto { background: linear-gradient(135deg, #2a1240, #5a1f4f); }
+.foto.sin-foto img { display: none; }
+.foto.sin-foto::after {
+  content: "♥";
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--rosa);
+  font-size: calc(var(--tam, 60px) * 0.4);
+  text-shadow: 0 0 10px var(--rosa);
+}
+
+/* ---------- Corazones y estrellas ---------- */
+.corazon {
+  font-size: var(--tam, 16px);
+  line-height: 1;
+  color: var(--rosa);
+  opacity: var(--op, 0.9);
+  text-shadow: 0 0 0.5em var(--rosa), 0 0 1.3em rgba(255, 61, 139, 0.6);
+  animation: latido var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+.estrella {
+  font-size: var(--tam, 12px);
+  line-height: 1;
+  color: var(--oro);
+  opacity: var(--op, 0.6);
+  text-shadow: 0 0 8px rgba(201, 164, 92, 0.6);
+  animation: titileo var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Algunas frases titilan muy suavemente, como estrellas */
+.titila { animation: titileo var(--dur, 6s) ease-in-out var(--delay, 0s) infinite; }
+
+@keyframes latido {
+  0%, 100% { scale: 0.88; opacity: 0.6; }
+  50%      { scale: 1.12; opacity: 1; }
+}
+@keyframes titileo {
+  0%, 100% { opacity: var(--op, 0.6); }
+  50%      { opacity: calc(var(--op, 0.6) * 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corazon, .estrella, .titila { animation: none; }
+  .capa { will-change: auto; }
+}
