@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060918">
+  <title>Nuestra Cita...</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@500&family=Fira+Code:wght@400&family=IM+Fell+English:ital@0;1&family=Kalam:wght@300&family=Shadows+Into+Light&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/collage.css">
+  <link rel="stylesheet" href="css/navegacion.css">
+  <link rel="stylesheet" href="css/escenas.css">
+  <link rel="stylesheet" href="css/picnic.css">
+  <link rel="stylesheet" href="css/personajes.css">
+</head>
+<body>
+
+  <div class="collage" id="collage" aria-hidden="true"></div>
+  <div class="luces" aria-hidden="true"></div>
+  <div class="niebla" aria-hidden="true"></div>
+  <div class="vineta" aria-hidden="true"></div>
+
+  <main class="pagina">
+
+    <section class="escena activa" id="bienvenida" aria-label="Bienvenida">
+      <div class="tarjeta">
+        <h1 class="titulo titulo--l">Nuestra Cita...</h1>
+
+        <div class="editor" aria-hidden="true">
+          <div class="editor__barra">
+            <span class="editor__punto editor__punto--rojo"></span>
+            <span class="editor__punto editor__punto--amarillo"></span>
+            <span class="editor__punto editor__punto--verde"></span>
+            <span class="editor__archivo">invitacion.js</span>
+          </div>
+          <div class="editor__codigo">
+            <div class="linea" style="--n:21;--i:0"><span class="num">1</span><span class="txt"><span class="k">const</span> <span class="v">nuestraCita</span> = {</span></div>
+            <div class="linea" style="--n:22;--i:1"><span class="num">2</span><span class="txt">  cuando: <span class="s">"una tarde"</span>,</span></div>
+            <div class="linea" style="--n:17;--i:2"><span class="num">3</span><span class="txt">  con: <span class="s">"tú &amp; yo"</span>,</span></div>
+            <div class="linea" style="--n:14;--i:3"><span class="num">4</span><span class="txt">  plan: <span class="s">"???"</span>,</span></div>
+            <div class="linea" style="--n:2;--i:4"><span class="num">5</span><span class="txt">};<span class="cursor"></span></span></div>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button class="btn-nav btn-nav--principal" type="button" data-nav="siguiente">Descubrir ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="escena" id="invitacion" aria-label="La invitación">
+      <article class="carta" id="carta">
+        <div class="sello" aria-hidden="true">♡</div>
+
+        <div class="carta__texto" id="carta-texto">
+          <p class="carta__saludo">Mi amor,</p>
+          <p class="carta__cuerpo">Quiero que esta tarde sea solo nuestra: un picnic para dos, una manta, buena compañía y todo el tiempo del mundo para mirarte.</p>
+          <dl class="carta__datos">
+            <div><dt>Fecha</dt><dd data-evento="fecha"></dd></div>
+            <div><dt>Lugar</dt><dd data-evento="lugar"></dd></div>
+            <div><dt>Hora</dt><dd data-evento="hora"></dd></div>
+          </dl>
+          <p class="carta__cierre">¿Quieres acompañarme?</p>
+        </div>
+
+        <div class="acciones">
+          <button class="btn-nav btn-nav--principal" id="btn-aceptar" type="button">Aceptar ♡</button>
+          <button class="btn-nav btn-nav--suave" id="btn-rechazar" type="button">Rechazar</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="escena" id="picnic" aria-label="Picnic de colores">
+      <div class="tarjeta tarjeta--picnic">
+
+        <div id="picnic-eleccion">
+          <h2 class="titulo titulo--m">Picnic de colores</h2>
+          <div class="paleta" id="paleta" role="group" aria-label="Colores disponibles"></div>
+          <div class="platos" id="platos" role="group" aria-label="Colores elegidos"></div>
+          <div class="acciones">
+            <button class="btn-nav btn-nav--suave" type="button" data-nav="anterior">‹ Volver</button>
+            <button class="btn-nav btn-nav--principal" id="btn-confirmar" type="button" disabled>Confirmar ♡</button>
+          </div>
+        </div>
+
+        <div id="picnic-listo" hidden>
+          <h2 class="titulo titulo--m">Estos serán los colores de nuestra comida</h2>
+          <div class="elegidos" id="elegidos"></div>
+          <div class="acciones">
+            <button class="btn-nav btn-nav--suave" id="btn-cambiar" type="button">Cambiar</button>
+            <button class="btn-nav btn-nav--suave" id="btn-enviar-colores" type="button" hidden>Enviar mis colores ♡</button>
+            <button class="btn-nav btn-nav--principal" type="button" data-nav="siguiente">Continuar ♡</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="escena" id="despedida" aria-label="Despedida">
+      <div class="tarjeta tarjeta--final">
+        <h2 class="titulo titulo--xl">Te amo</h2>
+        <div class="acciones">
+          <button class="btn-nav btn-nav--principal" id="btn-calendario" type="button" aria-expanded="false" aria-controls="opciones-calendario">Guardar en el calendario ♡</button>
+        </div>
+        <div class="acciones acciones--opciones" id="opciones-calendario" hidden>
+          <button class="btn-nav btn-nav--suave" id="cal-google" type="button">Google Calendar</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="rechazo" id="rechazo" hidden aria-hidden="true">
+    <span class="rechazo__cara">😞</span>
+  </div>
+
+  <div class="puntos" id="puntos" aria-hidden="true"></div>
+  <p class="sr-only" id="estado" aria-live="polite"></p>
+
+  <script src="js/config.js"></script>
+  <script src="js/collage.js"></script>
+  <script src="js/navegacion.js"></script>
+  <script src="js/personajes.js"></script>
+  <script src="js/invitacion.js"></script>
+  <script src="js/envio.js"></script>
+  <script src="js/picnic.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
