@@ -16,7 +16,7 @@ window.CONFIG = {
     carpeta: "assets/photos/",
     prefijo: "foto-",
     total: 21,
-    extension: "jpg"
+    extension: "jpeg"
   },
 
   evento: {
